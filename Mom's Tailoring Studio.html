@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mom's Tailoring Studio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #fff0f5;
+      color: #333;
+    }
+
+    header {
+      background: #e91e63;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    section {
+      padding: 20px;
+      text-align: center;
+    }
+
+    button {
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #c2185b;
+    }
+
+    .gallery img {
+      width: 150px;
+      height: 200px;
+      object-fit: cover;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1);
+    }
+
+    #orderForm {
+      display: none;
+      margin-top: 20px;
+      text-align: left;
+      max-width: 300px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #orderForm input, #orderForm textarea {
+      width: 100%;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mom's Tailoring Studio</h1>
+    <p>Perfect Fit. Perfect Style.</p>
+  </header>
+
+  <section>
+    <h2>Our Services</h2>
+    <ul style="list-style:none;">
+      <li>👗 Custom Dress Stitching</li>
+      <li>🧵 Alterations & Repairs</li>
+      <li>👚 Blouse & Saree Tailoring</li>
+      <li>🧥 Coat & Suit Fittings</li>
+    </ul>
+
+    <button onclick="showOrderForm()">📋 Place an Order</button>
+  </section>
+
+  <section class="gallery">
+    <h2>Gallery</h2>
+    <img src="https://via.placeholder.com/150x200.png?text=Before" alt="Before">
+    <img src="https://via.placeholder.com/150x200.png?text=After" alt="After">
+    <img src="https://via.placeholder.com/150x200.png?text=Dress" alt="Dress">
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>📞 Call: +91 8380082230</p>
+    <p>📍 Mumbai, India</p>
+    <button onclick="window.open('https://wa.me/918380082230','_blank')">Message on WhatsApp</button>
+  </section>
+
+  <section id="orderForm">
+    <h2>Order Form</h2>
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="text" id="service" placeholder="Service Required">
+    <textarea id="details" placeholder="Additional Details"></textarea>
+    <button onclick="submitOrder()">Send Order to WhatsApp</button>
+  </section>
+
+  <script>
+    const momNumber = "918380082230"; // WhatsApp number
+
+    function showOrderForm() {
+      document.getElementById('orderForm').style.display = 'block';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function submitOrder() {
+      const name = encodeURIComponent(document.getElementById('name').value);
+      const service = encodeURIComponent(document.getElementById('service').value);
+      const details = encodeURIComponent(document.getElementById('details').value);
+
+      if (!name || !service) {
+        alert("Please enter your name and service!");
+        return;
+      }
+
+      // Create WhatsApp URL
+      const waURL = `https://wa.me/${momNumber}?text=Hello%2C%20I%20would%20like%20to%20place%20an%20order.%0AName%3A%20${name}%0AService%3A%20${service}%0ADetails%3A%20${details}`;
+
+      window.open(waURL, "_blank"); // opens WhatsApp with pre-filled message
+    }
+  </script>
+
+</body>
+</html>
